@@ -1,0 +1,98 @@
+{
+	"layer": "top",
+	"position":"left",
+	"modules-left": ["hyprland/workspaces","mpris"],
+	"modules-center": ["clock"], 
+	"margin-bottom": 16,
+	"margin-top":16,
+	"margin-left":6,
+	"modules-right": ["tray", "power-profiles-daemon","network","wireplumber","backlight","battery"],
+	"wireplumber": {
+		"ignored-sinks": ["Easy Effects Sink"], 
+	    "format-muted": "\nMUT",
+	    "format": "{icon}\n{volume}%",
+	    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+		"on-click-right": "pavucontrol-qt",
+	    "max-volume": 100,
+	    "format-icons": ["","","","","","","", ""],
+	    "reverse-scrolling": true,
+	    "justify": "center",
+	    "scroll-step": 1,
+	},
+	"backlight": {
+		"reverse-scrolling": false,
+		"scroll-step": 0.6,
+	    "device": "intel_backlight",
+	   	"justify": "center",
+	    "format": "󰃟 \n{percent}%"
+	},
+	"tray": {
+		"spacing":20,
+	},
+	"clock": {
+		"on-click": "wofi --style ~/.config/wofi/style/style.css --show drun",
+        "format": "{:%H\n%M}",
+        "tooltip-format": "{:%A, %B %d, %Y (%R)}",
+	},
+	"power-profiles-daemon": {
+	  "format": "{icon}",
+	  "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+	  "tooltip": true,
+	  "format-icons": {
+	    "performance": "",
+	    "balanced": "",
+	    "power-saver": ""
+	  }
+	},
+	"hyprland/workspaces": {
+		"format": "{icon}",
+		"show-special":true,
+		"format-icons": {
+			"default": "󱓼",
+			"discord": "󰍩",
+			"kden": "󱛿",
+			"obs": "",
+			"spotify": "󰝚",
+			"windows": "",
+			"game": "󰮂",
+			"code":"󰨞",
+			"note":"",
+		},
+		"rotate":90,
+		"on-click": "activate",
+	},
+	"mpris": {
+		"format": "{player_icon} {title} - {artist}",
+		"format-paused": "{status_icon} {title} - {artist}",
+		"status-icons": {
+			"paused": "󰏤",
+			"playing": "󰎈"
+		},
+		"player-icons": {
+			"default": "󰎈",
+			"spotify": "󰓇",
+			"io": "󰫔",
+			"firefox": "",
+		},
+		"max-length":30,
+		"tooltip-format": "{status_icon} {title} - {artist} - {player}",
+		"rotate":90
+	},
+	"battery": {
+		"format": "{icon}\n{capacity}%",
+		"format-icons": [" ", " ", " ", " ", " "],
+		"format-charging": "󰢝\n{capacity}",
+		"on-click": "foot -a floatterm -e battop",
+		"justify": "center",
+	},
+	"network": {
+		"format-wifi": "󱄙",
+		"format-ethernet": "󰈀",
+		"format": "",
+		"tooltip-format": "{signaldBm}dBm {essid} {frequency}GHz",
+		"on-click": "foot -a floatterm -e nmtui connect",
+
+		"on-click-right": "nm-connection-editor",
+
+	},
+}

@@ -1,48 +1,73 @@
 {
 	"layer": "top",
-	"position":"left",
-	"modules-left": ["hyprland/workspaces","mpris"],
-	"modules-center": ["clock"], 
-	"margin-bottom": 16,
-	"margin-top":16,
-	"margin-left":6,
-	"modules-right": ["tray", "power-profiles-daemon","network","wireplumber","backlight","battery"],
+	"position":"top",
+	"modules-left": ["hyprland/window","mpris"],
+	"modules-center": ["hyprland/workspaces"], 
+	"margin-bottom":0,
+	"margin-top":0,
+	"margin-left":0,
+	"modules-right": ["tray", "power-profiles-daemon","network","wireplumber","backlight","battery","clock"],
 	"wireplumber": {
 		"ignored-sinks": ["Easy Effects Sink"], 
-	    "format-muted": "\nMUT",
-	    "format": "{icon}\n{volume}%",
+	    "format-muted": "  MUT",
+	    "format": "{icon}  {volume}%",
 	    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
 		"on-click-right": "pavucontrol-qt",
 	    "max-volume": 100,
-	    "format-icons": ["","","","","","","", ""],
+	    "format-icons": {
+	    	"headphone":"",
+	    	"headset": "",
+	    	"phone": "",
+	    	"phone-muted": "",
+	    	"portable": "",
+	    	"car": "",
+	    	"default":["","","",""],
+	    },
 	    "reverse-scrolling": true,
 	    "justify": "center",
 	    "scroll-step": 1,
+	    "smooth-scrolling-threshold": 1
 	},
 	"backlight": {
-		"reverse-scrolling": false,
-		"scroll-step": 0.6,
+		"reverse-scrolling": true,
+		"scroll-step": 1,
+		"smooth-scrolling-threshold": 0.5,
 	    "device": "intel_backlight",
 	   	"justify": "center",
-	    "format": "󰃟 \n{percent}%"
+	    "format": "󰃟  {percent}%"
 	},
 	"tray": {
 		"spacing":20,
 	},
 	"clock": {
-		"on-click": "wofi --style ~/.config/wofi/style/style.css --show drun",
-        "format": "{:%H\n%M}",
-        "tooltip-format": "{:%A, %B %d, %Y (%R)}",
+        "format": "{:%a %b %d  %I:%M %p}",
+        "tooltip":false,
 	},
 	"power-profiles-daemon": {
 	  "format": "{icon}",
-	  "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+	  "tooltip-format": "Power profile: {profile}",
 	  "tooltip": true,
 	  "format-icons": {
 	    "performance": "",
 	    "balanced": "",
 	    "power-saver": ""
 	  }
+	},
+	"hyprland/window": {
+	    "format": "{class}",
+	    "rewrite": {
+	        "foot": "Terminal",
+	        "floatterm": "Terminal",
+	       	"firefox": "Firefox",
+	       	"org.kde.dolphin": "Finder",
+	       	"org.fooyin.fooyin": "Fooyin",
+	       	"org.kde.knights":"Knights",
+	       	"":"Finder",
+
+
+	        "(.*) - fish": "> [$1]"
+	    },
+	    "separate-outputs": false,
 	},
 	"hyprland/workspaces": {
 		"format": "{icon}",
@@ -58,7 +83,6 @@
 			"code":"󰨞",
 			"note":"",
 		},
-		"rotate":90,
 		"on-click": "activate",
 	},
 	"mpris": {
@@ -76,12 +100,11 @@
 		},
 		"max-length":30,
 		"tooltip-format": "{status_icon} {title} - {artist} - {player}",
-		"rotate":90
 	},
 	"battery": {
-		"format": "{icon}\n{capacity}%",
+		"format": "{icon} {capacity}%",
 		"format-icons": [" ", " ", " ", " ", " "],
-		"format-charging": "󰢝\n{capacity}",
+		"format-charging": "󰢝 {capacity}",
 		"on-click": "foot -a floatterm -e battop",
 		"justify": "center",
 	},
