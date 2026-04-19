@@ -87,6 +87,7 @@ PopupWindow {
 
             delegate: TrayMenuItem {
                 required property QsMenuHandle modelData
+                dropdown: root
                 menuHandle: modelData
             }
         }
