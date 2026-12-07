@@ -290,7 +290,6 @@ PanelWindow {
                 anchors.fill: parent
                 radius: 8 + (bgRect.targetRadius - 8) * root.progress
                 color: "black"
-                visible: opacity > 0.001
                 opacity: root.specialActive ? 0.3 * (1 - root.progress) : 0
             }
         }

@@ -22,7 +22,7 @@ hl.config({
     },
 
     layout = {
-        single_window_aspect_ratio = { 7, 6 },
+        single_window_aspect_ratio = { 8, 6 },
     },
 
     dwindle = {

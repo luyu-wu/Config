@@ -27,8 +27,16 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
+	name = "QS Bar",
+	match = { namespace = "qs:bar"},
+	blur    = false,
+	order   = 2,
+	blur_popups  = true,
+})
+
+hl.layer_rule({
     name         = "Enable Blur",
-    match        = { namespace = "wofi|krunner|notifications|qs:spotlight|qs:ai" },
+    match        = { namespace = "wofi|krunner|notifications|qs:spotlight|qs:ai|qs:dock" },
     blur         = true,
 })
 
@@ -36,14 +44,6 @@ hl.layer_rule({
 	name         = "AI Slide",
 	match        = { namespace = "qs:ai" },
 	animation = "slide"
-
-})
-
-hl.layer_rule({
-    name         = "Cairo",
-    match        = { namespace = "cairo-dock-_MainDock_" },
-    blur         = true,
-    order        = 0,
 })
 
 hl.layer_rule({
@@ -57,7 +57,7 @@ hl.layer_rule({
 
 hl.layer_rule({
     name         = "Quickshell Popups",
-    match        = { namespace = "qs:popup|quickshell|qs:osd" },
+    match        = { namespace = "qs:popup|qs:osd" },
     no_anim      = false,
     blur         = true,
     blur_popups = true,

@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell.Wayland
 import qs.share.app
@@ -15,9 +16,10 @@ Variants {
         anchors.top: true
         anchors.left: true
         anchors.right: true
-        implicitHeight: 64  // 48px bar + 16px shadow
-        exclusiveZone: 56
+        implicitHeight: 80  // 48px bar + 16px shadow
+        exclusiveZone: 44
         WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.namespace: "qs:bar"
         color: "transparent"
 
         //  Shadow gradient below the bar ─
@@ -86,35 +88,21 @@ Variants {
                 visible: !v.modernBackdrop
                 color: v.barBorder
             }
-
-            // Gradient Bar
-            Rectangle {
+            RectangularShadow{
                 anchors.top: parent.top
                 anchors.left: parent.left
                 anchors.right: parent.right
+
+                implicitHeight: 36
                 visible: v.modernBackdrop
+                color: "#50000000"
+                offset.y: -16
+                radius: 0
+                spread: 36
+                blur: 30
                 z: -1
-                implicitHeight: 60
-                gradient: Gradient {
-                    GradientStop {
-                        position: 0.
-                        //color: "#b1e4e7ef"
-                        color: "#b1000000"
-                    }
-                    GradientStop {
-                        position: 0.8
-                        //color: "#10e4e7ef"
-                        color: "#10404040"
-                    }
-
-
-                    GradientStop {
-                        position: 1.0
-                        color: "#00202020"
-                    }
-                }
+                cached: true
             }
-
         }
     }
 }

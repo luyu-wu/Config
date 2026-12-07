@@ -20,7 +20,8 @@ FloatingWindow {
         root.visible = true;
     }
 
-    //  Content ─
+    onClosed: root.visible = false
+
     RowLayout {
         anchors.fill: parent
         anchors.margins: 24
@@ -69,7 +70,7 @@ FloatingWindow {
 
             //  OS title
             Text {
-                text: "hyprOS High Sierra"
+                text: "macOS Sequoia"
                 font.pixelSize: 20
                 font.weight: Font.DemiBold
                 font.letterSpacing: -0.5
@@ -88,7 +89,7 @@ FloatingWindow {
 
             //  Model ─
             Text {
-                text: "Framework (13-inch, 2024, Four USB 4 Ports)"
+                text: "Framework (13-inch, 2024, Two USB 4 Ports)"
                 font.pixelSize: 12
                 color: "#1a1a1a"
                 wrapMode: Text.WordWrap

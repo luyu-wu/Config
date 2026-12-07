@@ -27,7 +27,7 @@ Item {
         text: ""
         font.family: "FiraCode Nerd Font"
         font.pixelSize: 30
-        color: logoMenu.visible ? v.accentForeground : v.barTextColor
+        color: v.barTextColor
     }
 
     MouseArea {

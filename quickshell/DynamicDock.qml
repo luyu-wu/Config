@@ -18,11 +18,12 @@ Variants {
         anchors.right: true
 
         WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.namespace: "qs:dock"
         color: "transparent"
 
         //  Tall enough that magnified icons are never clipped.
         implicitHeight: 152
-        exclusiveZone: 88
+        exclusiveZone: 100
 
         //  Pinned apps and the running-window model are shared across every
         //  screen by DockModel.
@@ -32,11 +33,11 @@ Variants {
         //  Dock metrics ─
         readonly property int iconSize: 80
         readonly property int spacing: 12
-        readonly property int barHeight: 80
+        readonly property int barHeight: 90
         readonly property int barMargin: 8
         readonly property int hPadding: 22
         readonly property int separatorWidth: 1
-        readonly property int separatorHeight: 44
+        readonly property int separatorHeight: 64
 
         //  Magnification ─
         readonly property real maxScale: 1.8
@@ -261,17 +262,15 @@ Variants {
                         asynchronous: true
                     }
 
-                    //  Running indicator. `1 / cell.scale` keeps the dot a
-                    //  constant size while the icon magnifies.
                     Rectangle {
                         width: 4
                         height: 4
                         radius: 2
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.bottom: parent.bottom
-                        anchors.bottomMargin: 1
+                        anchors.bottomMargin: -3
                         color: v.textColor
-                        opacity: 0.9
+                        opacity: 0.6
                         visible: cell.windows.length > 0
                         scale: 1 / cell.scale
                     }
