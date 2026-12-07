@@ -133,7 +133,6 @@ hl.gesture({
 hl.bind(SUPER_SHIFT .. " + C", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(SUPER .. " + A", hl.dsp.exec_cmd("scrcpy -w -S -K"))
 hl.bind(SUPER_SHIFT .. " + S", hl.dsp.global("quickshell:region"))
-hl.bind("Print", hl.dsp.global("quickshell:regionTemp"), { locked = true })
 
 
 -- Pass F2 to OBS (push-to-talk / global shortcut)

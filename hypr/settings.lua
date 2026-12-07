@@ -1,4 +1,4 @@
-_G.darkMode = true
+_G.darkMode = false
 local darkMode = _G.darkMode
 activeBor = "rgb(708080)"
 inactiveBor =  "rgb(90a0a0)"
@@ -42,11 +42,15 @@ hl.config({
             natural_scroll       = true,
             drag_lock            = false,
         },
+        tablet = {
+        	output = "eDP-1",
+        },
         sensitivity    = 0.4,
         accel_profile  = "flat",
         repeat_rate    = 50,
         force_no_accel = true,
         repeat_delay   = 200,
+        emulate_discrete_scroll = 0,
         -- follow_mouse  = 2,
     },
 
@@ -55,7 +59,7 @@ hl.config({
         inactive_timeout  = 0,
         use_cpu_buffer    = false,
         no_warps          = false,
-        zoom_disable_aa	  = false
+        zoom_disable_aa	  = false,
     },
 
     gestures = {
@@ -67,6 +71,7 @@ hl.config({
     binds = {
         scroll_event_delay               = 0,
         hide_special_on_workspace_change = true,
+        drag_center_window 				 = false
     },
 
     misc = {
@@ -82,7 +87,9 @@ hl.config({
         key_press_enables_dpms 	   = true,
         disable_splash_rendering   = true,
         force_default_wallpaper    = 0,
-        --float_force_onscreen = 1
+        float_force_onscreen = 1,
+        --background_color	= "0x0000ff",
+        enable_anr_dialog = false
     },
 
     ecosystem = {
@@ -117,7 +124,7 @@ hl.config({
             enabled        = true,
             special        = false,
             popups         = false,
-            input_methods  = false,
+            input_methods  = true,
             xray           = false,
             ignore_opacity = false,
             size           = 6,
@@ -144,7 +151,9 @@ hl.config({
 
     render = {
         new_render_scheduling = true,
-        use_shader_blur_blend = true
+        use_shader_blur_blend = true,
+        async_commit		  = true,
+        cm_enabled			  = false
     },
 
     debug = {

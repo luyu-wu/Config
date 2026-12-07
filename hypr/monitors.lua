@@ -12,12 +12,10 @@ hl.monitor({
 })
 
 hl.monitor({
-    output   = "desc:Acer Technologies X32 V2 1538000E83900",
-    mode     = "3840x2160@120.00Hz",
-    --mode     = "1920x1080@144.00Hz",
+    output   = "desc:Ancor Communications Inc ASUS VP239 GBLMTJ020833",
 	vrr = 1,
-    position = "-960x-2160",--"-792x-2160",
-    --bitdepth = 8,
-    --disabled = true,
+	mode     = "1920x1080@72",
+    position = "-1920x0",--"-792x-2160",
+    disabled = false,
     scale    = 1,
 })

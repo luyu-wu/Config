@@ -20,7 +20,7 @@ end
 
 hl.layer_rule({
     name    = "No Anims",
-    match   = { namespace = "hyprpicker|selection|hyprpaper|qs:screencorners|qs:screenshot|qs:expose"},
+    match   = { namespace = "hyprpicker|qs:wallpaper|hyprpaper|qs:screencorners|qs:screenshot|qs:expose"},
     no_anim = true,
     blur    = false,
     order   = 3,
@@ -28,7 +28,7 @@ hl.layer_rule({
 
 hl.layer_rule({
     name         = "Enable Blur",
-    match        = { namespace = "wofi|krunner|notifications|qs:spotlight|qs:ai|qs:screenshot" },
+    match        = { namespace = "wofi|krunner|notifications|qs:spotlight|qs:ai" },
     blur         = true,
 })
 
@@ -48,7 +48,7 @@ hl.layer_rule({
 
 hl.layer_rule({
     name         = "Quickshell Notifications",
-    match        = { namespace = "qs:notifications" },
+    match        = { namespace = "qs:notifications|qs:desktop-menu" },
     blur         = true,
     blur_popups  = true,
     no_anim      = true,
@@ -114,13 +114,6 @@ hl.window_rule({
     match           = { class = "dev.zed.Zed|org.gnome.Papers|wechat|com.github.flxzt.rnote" },
     scroll_touchpad = 0.3,
 })
-hl.window_rule({
-    name            = "Even Faster Touchpad",
-    match           = { class = "ai.storyteller.wordcraft|ai.storyteller.pdfcraft" },
-    scroll_touchpad = 1,
-})
-
-
 
 hl.window_rule({
     name            = "Slower Touchpad",
@@ -146,10 +139,9 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name                   = "Thorium",
+    name                   = "Chromium",
     match                  = { class = "thorium-browser|chromium|google-chrome", focus = true },
     ["hyprbars:bar_color"] = bar_bg_chromium,
-
 })
 
 hl.window_rule({
@@ -210,15 +202,12 @@ hl.window_rule({
 hl.window_rule({
     name              = "scrcpy",
     match             = { class = "scrcpy" },
-    --size              = "509 1181",
     keep_aspect_ratio = true,
     float             = true,
-    --hyprbars          = { no_bar = true },
 })
 
 
 hl.window_rule({
-    -- Default --hyprbars style for unfocused windows not covered by a more specific rule
     name                     = "Unfocused Bar Color",
     match                    = { class = "negative:vesktop|foot|floatterm|fusion360.exe|thorium-browser|dev.zed.Zed|spotify||teams-for-linux|com.obsproject.Studio|org.kde.kdenlive|gimp|google-chrome|chromium|zoom|Spotify|org.kde.krita|ai.storyteller.wordcraft|ai.storyteller.photocraft", focus = false },
 
@@ -240,7 +229,7 @@ hl.window_rule({
 
 hl.window_rule({
     name       = "Fullscreen",
-    match      = { class = "osu!|dev.zed.Zed|virt-viewer" },
+    match      = { class = "osu!" },
     fullscreen = true,
 })
 
@@ -305,15 +294,19 @@ hl.window_rule({
 ----- WORKSPACE RULES -------
 -----------------------------
 
--- Default layout for regular workspaces
-hl.workspace_rule({ workspace = "", layout = "dwindle" })
 
 -- Special workspace on-created-empty commands
-hl.workspace_rule({ workspace = "special:code", on_created_empty = "zeditor" })
-hl.workspace_rule({
-    workspace = "special:discord",
-    on_created_empty =
-    "vesktop --enable-ozone-platform=wayland --enable-wayland-ime"
-})
-hl.workspace_rule({ workspace = "special:obs", on_created_empty = "obs" })
-hl.workspace_rule({ workspace = "special:windows", on_created_empty = 'moonlight stream Chrysanthemum "Desktop"' })
+local workspace_programs = {
+    ["special:discord"] = "vesktop --enable-ozone-platform=wayland --enable-wayland-ime",
+    ["special:obs"] = "obs",
+    ["special:code"] = "zeditor",
+    ["special:windows"] = 'moonlight stream Chrysanthemum "Desktop"',
+
+}
+
+hl.on("workspace.created", function(ws)
+    if not ws.is_empty then return end
+    local cmd = workspace_programs[ws.addressable_name]
+    if not cmd then return end
+    hl.exec_cmd(cmd)
+end)
