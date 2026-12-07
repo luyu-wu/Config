@@ -16,7 +16,7 @@ Variants {
         anchors.top: true
         anchors.left: true
         anchors.right: true
-        implicitHeight: 80  // 48px bar + 16px shadow
+        implicitHeight: 64  // 48px bar + 16px shadow
         exclusiveZone: 44
         WlrLayershell.layer: WlrLayer.Top
         WlrLayershell.namespace: "qs:bar"
@@ -94,7 +94,7 @@ Variants {
                 anchors.right: parent.right
 
                 implicitHeight: 36
-                visible: v.modernBackdrop
+                visible: false // v.modernBackdrop
                 color: "#50000000"
                 offset.y: -16
                 radius: 0
@@ -102,6 +102,33 @@ Variants {
                 blur: 30
                 z: -1
                 cached: true
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                visible: v.modernBackdrop
+                z: -1
+                gradient: Gradient {
+                    GradientStop {
+                        position: 0.0
+                        color: "#90000000"
+                    }
+                    GradientStop {
+                        position: 0.5
+                        color: "#50000000"
+                    }
+
+                    GradientStop {
+                        position: 0.8
+                        color: "#20000000"
+                    }
+
+
+                    GradientStop {
+                        position: 1.0
+                        color: "#00000000"
+                    }
+                }
             }
         }
     }

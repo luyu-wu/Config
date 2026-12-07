@@ -29,7 +29,7 @@ Singleton {
     readonly property int displayDuration: 800
 
     // Vertical offset from the top of the screen to the visible pill. OsdWindow
-    // insets its layer surface by the pill's shadow margin, so this is measured
+    // insets its layer surface by the pill's bump margin, so this is measured
     // from the pill, not from the surface's edge.
     property real topMargin: 60
 
@@ -87,7 +87,7 @@ Singleton {
     }
 
     // A push past a limit: nudge the pill in the direction of the push. The
-    // token drives the animation, the direction its sign; see OsdPill.qml.
+    // token drives the animation, the direction its sign; see OsdWindow.qml.
     function bump(direction) {
         root.bumpDirection = direction >= 0 ? 1 : -1;
         root.bumpToken += 1;

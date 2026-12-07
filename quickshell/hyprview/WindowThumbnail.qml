@@ -18,6 +18,12 @@ Item {
 
     property var clientInfo: {}
 
+    // Hyprland reports window geometry in the global multi-monitor layout,
+    // while this window's coordinates are local to the screen it occupies.
+    readonly property var monitor: root.screen ? Hyprland.monitorFor(root.screen) : null
+    readonly property bool onCurrentMonitor: !!monitor && !!hWin && !!hWin.monitor
+        && hWin.monitor.name === monitor.name
+
     property real targetX: -1000
     property real targetY: -1000
     property real targetZ: 0
@@ -47,7 +53,8 @@ Item {
         }
     }
 
-    readonly property var wsCenter: (wHandle && isOnFocusedWorkspace()) ? workspaceToLocalCenter() : null
+    readonly property var wsCenter: (wHandle && onCurrentMonitor && isOnFocusedWorkspace())
+        ? workspaceToLocalCenter() : null
     readonly property bool hasWorkspaceRect: wsCenter !== null
     readonly property real wsW: Math.max(clientInfo && clientInfo.size ? clientInfo.size[0] : thumbW, 50)
     readonly property real wsH: Math.max(clientInfo && clientInfo.size ? clientInfo.size[1] : thumbH, 50)
@@ -88,35 +95,37 @@ Item {
             return false;
         if (root.specialActive && root.specialWorkspaceName)
             return hWin.workspace.name === root.specialWorkspaceName;
-        var focused = Hyprland.focusedWorkspace;
-        if (!focused)
+        var active = monitor ? monitor.activeWorkspace : null;
+        if (!active)
             return false;
-        return hWin.workspace.id === focused.id;
+        return hWin.workspace.id === active.id;
     }
 
     function workspaceToLocalCenter() {
-        if (!clientInfo || !clientInfo.at || clientInfo.at[0] <= -1000) {
+        if (!clientInfo || !clientInfo.at || !clientInfo.size) {
             return null;
         }
         var parentItem = thumbContainer.parent;
-        if (!parentItem) {
+        if (!parentItem || !monitor) {
             return null;
         }
-        var screenCX = (clientInfo.at[0] || 0) + (clientInfo.size[0] || 0) / 2;
-        var screenCY = (clientInfo.at[1] || 0) + (clientInfo.size[1] || 0) / 2;
+        // `at` is in Hyprland's global layout; shift it into this window's
+        // space, whose origin is the monitor's top-left corner.
+        var screenCX = clientInfo.at[0] - monitor.x + (clientInfo.size[0] || 0) / 2;
+        var screenCY = clientInfo.at[1] - monitor.y + (clientInfo.size[1] || 0) / 2;
         return parentItem.mapFromItem(null, screenCX, screenCY);
     }
 
     function activateWindow() {
         if (!hWin)
             return;
-        root.toggleExpose();
-
-        Hyprland.dispatch(
-            'hl.dsp.focus({ window = "address:0x' + hWin.address + '"})'
-        );
-        Hyprland.dispatch(
-             'hl.dsp.window.alter_zorder({ mode = "top" })');
+        // A window on another monitor has no meaningful position in this
+        // overlay, so skip the closing animation and just move focus there.
+        if (onCurrentMonitor)
+            root.toggleExpose();
+        else
+            root.setProgress(0, 0);
+        root.bringToTop(hWin.address);
     }
 
     Item {

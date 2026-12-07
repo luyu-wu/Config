@@ -125,8 +125,8 @@ hl.window_rule({
     name                     = "Foot Terminal",
     match                    = { class = "foot" },
     scroll_touchpad          = 0.5,
-    ["hyprbars:bar_color"]   = "rgb(333333)",
-    ["hyprbars:title_color"] = "rgb(E0E0E0)",
+    --["hyprbars:bar_color"]   = "rgb(333333)",
+    --["hyprbars:title_color"] = "rgb(E0E0E0)",
     border_color             = "rgb(707070) rgb(505050)",
     move                     = "(cursor_x-window_w*0.5) (cursor_y-window_h*0.2)",
 })
@@ -134,63 +134,63 @@ hl.window_rule({
 hl.window_rule({
     name                   = "Chromium Unfocused",
     match                  = { class = "thorium-browser|chromium|google-chrome", focus = false },
-    ["hyprbars:bar_color"] = bar_bg_chromium_unf,
+    --["hyprbars:bar_color"] = bar_bg_chromium_unf,
 
 })
 
 hl.window_rule({
     name                   = "Chromium",
     match                  = { class = "thorium-browser|chromium|google-chrome", focus = true },
-    ["hyprbars:bar_color"] = bar_bg_chromium,
+    --["hyprbars:bar_color"] = bar_bg_chromium,
 })
 
 hl.window_rule({
     name                     = "Breeze Dark",
     match                    = { class = "org.kde.kdenlive|org.kde.krita", focus = true },
-    ["hyprbars:bar_color"]   = "rgb(292d31)",
-    ["hyprbars:title_color"] = "rgb(E0E0E0)",
+    --["hyprbars:bar_color"]   = "rgb(292d31)",
+    --["hyprbars:title_color"] = "rgb(E0E0E0)",
 })
 
 hl.window_rule({
     name                     = "Breeze Dark-Unfocus",
     match                    = { class = "org.kde.kdenlive|org.kde.krita", focus = false },
-    ["hyprbars:bar_color"]   = "rgb(212429)",
-    ["hyprbars:title_color"] = "rgb(A0A0A0)",
+    --["hyprbars:bar_color"]   = "rgb(212429)",
+    --["hyprbars:title_color"] = "rgb(A0A0A0)",
 })
 
 hl.window_rule({
     name                   = "Teams",
     match                  = { class = "teams-for-linux" },
-    ["hyprbars:bar_color"] = bar_bg_teams
+    --["hyprbars:bar_color"] = bar_bg_teams
 
 })
 
 hl.window_rule({
     name                     = "OBS",
     match                    = { class = "com.obsproject.Studio" },
-    ["hyprbars:bar_color"]   = "rgb(212121)",
-    ["hyprbars:title_color"] = "rgb(E0E0E0)",
+    --["hyprbars:bar_color"]   = "rgb(212121)",
+    --["hyprbars:title_color"] = "rgb(E0E0E0)",
 })
 
 hl.window_rule({
     name                     = "Wordcraft",
     match                    = { class = "ai.storyteller.wordcraft" },
-    ["hyprbars:bar_color"]   = bar_bg_wordcraft,
+    --["hyprbars:bar_color"]   = bar_bg_wordcraft,
 })
 
 
 hl.window_rule({
     name  = "Spotify",
     match = { class = "Spotify|spotify" },
-    ["hyprbars:bar_color"]   = "rgb(000000)",
-    ["hyprbars:title_color"] = "rgb(E0E0E0)",
+    --["hyprbars:bar_color"]   = "rgb(000000)",
+    --["hyprbars:title_color"] = "rgb(E0E0E0)",
 })
 
 hl.window_rule({
     name  = "Photocraft",
     match = { class = "ai.storyteller.photocraft" },
-    ["hyprbars:bar_color"]   = "rgb(535353)",
-    ["hyprbars:title_color"] = "rgb(E0E0E0)",
+    --["hyprbars:bar_color"]   = "rgb(535353)",
+    --["hyprbars:title_color"] = "rgb(E0E0E0)",
 })
 
 hl.window_rule({
@@ -211,20 +211,20 @@ hl.window_rule({
     name                     = "Unfocused Bar Color",
     match                    = { class = "negative:vesktop|foot|floatterm|fusion360.exe|thorium-browser|dev.zed.Zed|spotify||teams-for-linux|com.obsproject.Studio|org.kde.kdenlive|gimp|google-chrome|chromium|zoom|Spotify|org.kde.krita|ai.storyteller.wordcraft|ai.storyteller.photocraft", focus = false },
 
-    ["hyprbars:bar_color"]   = bar_bg_breeze_unf,
-    ["hyprbars:title_color"] = "rgb(808080)",
+    --["hyprbars:bar_color"]   = bar_bg_breeze_unf,
+    --["hyprbars:title_color"] = "rgb(808080)",
 })
 
 hl.window_rule({
     name  = "Pinned",
     match = { pin = true },
-    ["hyprbars:no_bar"] = true
+    --["hyprbars:no_bar"] = true
 })
 
 hl.window_rule({
     name                = "Fake Fullscreen",
     match               = { fullscreen_state_client = 2 },
-    ["hyprbars:no_bar"] = true
+    --["hyprbars:no_bar"] = true
 })
 
 hl.window_rule({
@@ -248,18 +248,18 @@ hl.window_rule({
 hl.window_rule({
     name                     = "Zed",
     match                    = { class = "dev.zed.Zed",focus=true},
-    workspace                = "special:code",
-    ["hyprbars:bar_color"]   = "rgb(323232)",
-    ["hyprbars:title_color"] = "rgb(F0F0F0)",
-    ["hyprbars:no_bar"] = false,
+    --workspace                = "special:code",
+    --["hyprbars:bar_color"]   = "rgb(323232)",
+    --["hyprbars:title_color"] = "rgb(F0F0F0)",
+    --["hyprbars:no_bar"] = false,
 })
 hl.window_rule({
     name                     = "Zed Unfocused",
     match                    = { class = "dev.zed.Zed" ,focus=false},
-    workspace                = "special:code",
-    ["hyprbars:bar_color"]   = "rgb(222221)",
-    ["hyprbars:title_color"] = "rgb(F0F0F0)",
-    ["hyprbars:no_bar"] = false,
+    --workspace                = "special:code",
+    --["hyprbars:bar_color"]   = "rgb(222221)",
+    --["hyprbars:title_color"] = "rgb(F0F0F0)",
+    --["hyprbars:no_bar"] = false,
 })
 
 
@@ -267,8 +267,8 @@ hl.window_rule({
     name                     = "Discord",
     match                    = { class = "vesktop" },
     workspace                = "special:discord",
-    ["hyprbars:bar_color"]   = "rgb(121214)",
-    ["hyprbars:title_color"] = "rgb(E0E0E0)",
+    --["hyprbars:bar_color"]   = "rgb(121214)",
+    --["hyprbars:title_color"] = "rgb(E0E0E0)",
 })
 
 hl.window_rule({

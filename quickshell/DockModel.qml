@@ -195,6 +195,7 @@ Singleton {
         Hyprland.dispatch(
             'hl.dsp.focus({ window = "address:' + address + '"})'
         );
+        Hyprland.dispatch('hl.dsp.window.alter_zorder({ window = "address:' + address + '", mode = "top" })');
     }
 
     function focusRank(win) {

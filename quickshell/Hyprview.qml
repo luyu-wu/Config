@@ -176,6 +176,13 @@ PanelWindow {
         Hyprland.refreshToplevels();
     }
 
+    //  Focus a window and raise it above the others on its workspace.
+    function bringToTop(address) {
+        const value = address.startsWith("0x") ? address : "0x" + address;
+        Hyprland.dispatch('hl.dsp.focus({ window = "address:' + value + '"})');
+        Hyprland.dispatch('hl.dsp.window.alter_zorder({ window = "address:' + value + '", mode = "top" })');
+    }
+
     function setProgress(value, duration) {
         var v = Math.max(0, Math.min(1, value));
         if (v > 0 && root.progress <= 0)
