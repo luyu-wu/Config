@@ -6,10 +6,14 @@ import "../.."
 
 Rectangle {
     Variables { id: v }
+    IconTheme { id: icons }
     id: item
     property alias labelElement: labelText
     property alias mouseArea: mouseArea
-    property alias iconName: iconButton.icon.name
+    property string iconName: "headphone"
+    // Optional explicit source for icons that do not live in icons/ (for
+    // example a system-theme icon resolved by the caller).
+    property string iconSource: ""
     property bool selected: false
     property string label: ""
     signal triggered
@@ -41,7 +45,7 @@ Rectangle {
                 implicitWidth: 32
                 implicitHeight: 32
 
-                icon.name: "headphone"
+                icon.source: item.iconSource !== "" ? item.iconSource : icons.path(item.iconName)
                 icon.color: selected ? v.accentForeground : "#888"
                 flat: true
             }

@@ -16,7 +16,9 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: logoMenu.visible ? v.accentColor : "transparent"
+        color: logoMenu.visible ? (v.modernBackdrop ? v.widgetHighlight : v.accentColor) : "transparent"
+        radius: v.modernBackdrop ? 6 : 0
+
     }
 
     Text {
@@ -25,7 +27,7 @@ Item {
         text: ""
         font.family: "FiraCode Nerd Font"
         font.pixelSize: 30
-        color: logoMenu.visible ? v.accentForeground : v.textColor
+        color: logoMenu.visible ? v.accentForeground : v.barTextColor
     }
 
     MouseArea {

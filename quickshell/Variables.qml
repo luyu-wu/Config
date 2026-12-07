@@ -3,15 +3,33 @@ import QtQuick
 QtObject {
     //  Theme mode
     // Toggle this to switch between light and dark palettes.
-    readonly property bool darkMode: true
+    readonly property bool darkMode: false
+    readonly property bool modernBackdrop: true
+
+    //  Bar palette selection
+    //
+    // The modern backdrop gradient is always dark, so bar text and icons use
+    // the dark palette whenever it is enabled, even if darkMode is off.
+    // Panels and popups keep following darkMode.
+    readonly property bool barDarkPalette: modernBackdrop || darkMode
 
     //  Shared text colors
     //
     // Primary text color used across all labels and text elements
     readonly property color textColor: darkMode ? "#E0E0E0" : "#202020"
 
+    // Primary text color for the bar only (see barDarkPalette)
+    readonly property color barTextColor: barDarkPalette ? "#E0E0E0" : "#202020"
+
     // Secondary / muted text
     readonly property color textSecondary: darkMode ? "#909090" : "#666666"
+
+    // Secondary / muted text for the bar only (see barDarkPalette)
+    readonly property color barTextSecondary: barDarkPalette ? "#909090" : "#666666"
+
+    //  Bar icon variant ─
+    // Icon set variant for icons drawn on the bar (see IconTheme).
+    readonly property string barIconVariant: barDarkPalette ? "dark" : "light"
 
     // Section header text (semi-transparent)
     readonly property color textHeader: darkMode ? "#90FFFFFF" : "#90000000"
@@ -60,5 +78,7 @@ QtObject {
     readonly property color barBackground: darkMode ? "#b134373f" : "#a0e4e7ef"
     // Bottom bar borderc
     readonly property color barBorder: darkMode ? "#60606060" : "#a0a0a0"
+
+    readonly property color dockBackground: darkMode ? "#b134373f" : "#70e4e7ef"
 
 }

@@ -13,6 +13,7 @@ import "."
 Item {
     id: root
     Variables { id: v }
+    IconTheme { id: icons }
 
     required property var notification
 
@@ -101,25 +102,32 @@ Item {
     }
 
     //  Icon
+    // Notification icons come from the sending application, so they are
+    // resolved against the system theme here rather than through IconTheme.
+    function systemIconSource(value) {
+        if (!value)
+            return "";
+        if (value.startsWith("/"))
+            return "file://" + value;
+        if (value.startsWith("file:") || value.startsWith("image:") || value.startsWith("data:") || value.includes("://"))
+            return value;
+        return Quickshell.iconPath(value, true);
+    }
+
     readonly property string iconSource: {
         const image = root.notification.image;
         if (image) {
-            // image:// URLs (inline image data) and real paths load directly.
-            if (image.startsWith("/") || image.startsWith("file:") || image.startsWith("image:"))
-                return image;
-            const resolvedImage = Quickshell.iconPath(image, true);
-            if (resolvedImage) return resolvedImage;
+            const resolvedImage = root.systemIconSource(image);
+            if (resolvedImage !== "") return resolvedImage;
         }
 
         const appIcon = root.notification.appIcon;
         if (appIcon) {
-            if (appIcon.startsWith("/") || appIcon.startsWith("file:") || appIcon.startsWith("image:"))
-                return appIcon;
-            const resolvedIcon = Quickshell.iconPath(appIcon, true);
-            if (resolvedIcon) return resolvedIcon;
+            const resolvedIcon = root.systemIconSource(appIcon);
+            if (resolvedIcon !== "") return resolvedIcon;
         }
 
-        return Quickshell.iconPath("dialog-information", true);
+        return icons.path("dialog-information");
     }
 
     //  Actions ─
@@ -261,7 +269,7 @@ Item {
                         IconImage {
                             anchors.centerIn: parent
                             implicitSize: 14
-                            source: "image://icon/window-close-symbolic"
+                            source: icons.path("window-close-symbolic")
                         }
 
                         MouseArea {
@@ -289,9 +297,9 @@ Item {
                             Layout.fillWidth: true
                             implicitHeight: 28
                             radius: 8
-                            color: actionArea.pressed ? v.widgetHighlight : Qt.rgba(1, 1, 1, 0.08)
+                            color: v.widgetHighlight
                             border.width: 1
-                            border.color: v.popupBorder
+                            border.color: v.barBorder
 
                             Text {
                                 anchors.centerIn: parent

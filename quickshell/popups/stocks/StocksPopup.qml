@@ -27,7 +27,7 @@ PanelWindow {
     property var quotes: []
     property bool loading: false
     property date lastUpdated: new Date(0)
-    property color gainColor: "#4CD964"
+    property color gainColor: "#2CB944"
     property color lossColor: "#FF453A"
 
     signal refreshRequested
@@ -120,7 +120,7 @@ PanelWindow {
                     text: "Stocks"
                     font.pixelSize: 15
                     font.weight: Font.DemiBold
-                    color: palette.windowText
+                    color: v.textColor
                 }
                 Item {
                     Layout.fillWidth: true
@@ -133,7 +133,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: "↻"
                         font.pixelSize: 15
-                        color: refreshMouse.containsMouse ? palette.windowText : v.textSecondary
+                        color: refreshMouse.containsMouse ? v.textColor : v.textSecondary
                     }
                     MouseArea {
                         id: refreshMouse
@@ -192,7 +192,7 @@ PanelWindow {
                                 text: row.quote.symbol ?? "—"
                                 font.pixelSize: 13
                                 font.weight: Font.DemiBold
-                                color: palette.windowText
+                                color: v.textColor
                                 elide: Text.ElideRight
                             }
                             Text {

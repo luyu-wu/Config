@@ -7,6 +7,7 @@ import qs.popups.network
 
 Item {
     Variables { id: v }
+    IconTheme { id: icons }
     id: root
 
     Layout.fillHeight: true
@@ -76,7 +77,7 @@ Item {
     IconImage {
         anchors.centerIn: parent
         implicitSize: 26
-        source: "image://icon/" + root.iconName
+        source: icons.path(root.iconName, v.barIconVariant)
     }
     NetworkPopup {
         id: networkPopup

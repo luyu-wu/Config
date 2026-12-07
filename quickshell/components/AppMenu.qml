@@ -21,7 +21,7 @@ Item {
 
         font.family: "SF Pro"
         font.pixelSize: 21
-        color: v.textColor
+        color: v.barTextColor
         renderType: Text.NativeRendering
     }
 }

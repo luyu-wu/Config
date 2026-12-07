@@ -8,6 +8,7 @@ import qs.popups.volume
 
 Item {
     Variables { id: v }
+    IconTheme { id: icons }
     id: root
 
     Layout.fillHeight: true
@@ -50,7 +51,7 @@ Item {
         id: icon
         anchors.centerIn: parent
         implicitSize: 32
-        source: "image://icon/" + root.iconName
+        source: icons.path(root.iconName, v.barIconVariant)
         visible: true
     }
     VolumePopup {

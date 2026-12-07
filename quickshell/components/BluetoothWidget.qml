@@ -7,6 +7,7 @@ import qs.popups.bluetooth
 
 Item {
     Variables { id: v }
+    IconTheme { id: icons }
     id: root
 
     Layout.fillHeight: true
@@ -36,7 +37,7 @@ Item {
     IconImage {
         anchors.centerIn: parent
         implicitSize: 28
-        source: "image://icon/" + root.iconName
+        source: icons.path(root.iconName, v.barIconVariant)
     }
     BluetoothPopup {
         id: bluetoothPopup

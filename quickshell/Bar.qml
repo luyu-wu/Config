@@ -11,17 +11,12 @@ Variants {
     PanelWindow {
         Variables { id: v }
         required property var modelData
-
         screen: modelData
         anchors.top: true
         anchors.left: true
         anchors.right: true
         implicitHeight: 64  // 48px bar + 16px shadow
         exclusiveZone: 56
-        // Stays in the top layer. Changing WlrLayershell.layer at runtime makes
-        // Quickshell recreate the surface, which flickered and could leave the
-        // bar stuck above the expose overlay. The overlay reserves the strip
-        // above its own content instead (see Hyprview's top margin).
         WlrLayershell.layer: WlrLayer.Top
         color: "transparent"
 
@@ -31,6 +26,7 @@ Variants {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             implicitHeight: 16
+            visible: !v.modernBackdrop
             gradient: Gradient {
                 GradientStop {
                     position: 0.0
@@ -50,7 +46,7 @@ Variants {
             anchors.left: parent.left
             anchors.right: parent.right
             implicitHeight: 48
-            color: v.barBackground
+            color: v.modernBackdrop ? "transparent" : v.barBackground
 
             RowLayout {
                 anchors {
@@ -87,6 +83,7 @@ Variants {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 implicitHeight: 1
+                visible: !v.modernBackdrop
                 color: v.barBorder
             }
 
@@ -95,27 +92,25 @@ Variants {
                 anchors.top: parent.top
                 anchors.left: parent.left
                 anchors.right: parent.right
-                visible: false
+                visible: v.modernBackdrop
                 z: -1
                 implicitHeight: 60
                 gradient: Gradient {
                     GradientStop {
-                        position: 0
-                        color: "#b1e4e7ef"
-                    }
-                    GradientStop {
-                        position: 0.5
-                        color: "#51e4e7ef"
+                        position: 0.
+                        //color: "#b1e4e7ef"
+                        color: "#b1000000"
                     }
                     GradientStop {
                         position: 0.8
-                        color: "#10e4e7ef"
+                        //color: "#10e4e7ef"
+                        color: "#10404040"
                     }
 
 
                     GradientStop {
                         position: 1.0
-                        color: "#00e4e7ef"
+                        color: "#00202020"
                     }
                 }
             }

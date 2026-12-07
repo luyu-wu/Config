@@ -9,7 +9,6 @@ import "notifications"
 ShellRoot {
     Corners {}
 
-
     Wallpaper {}
 
     Bar {}
@@ -24,5 +23,7 @@ ShellRoot {
 
     ScreenshotOverlay {}
 
-    AI {}
+    //AI {}
+
+    DynamicDock {}
 }

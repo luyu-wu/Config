@@ -107,7 +107,7 @@ PopupWindow {
             labelElement.color: v.textSecondary
         }
         MenuLabel {
-            label: battery.state != 2 ? (battery.changeRate > 2 ? "Charging (" + Math.floor(battery.changeRate * 10) / 10 + " W)" : "Fully Charged") : String(Math.round(battery.timeToEmpty / 60)) + " min Remaining (" + String(Math.round(battery.changeRate * 10) / 10) + " W)"
+            label: battery.state != 2 ? (battery.changeRate > 2 ? "Charging (" + Math.floor(battery.changeRate * 10) / 10 + " W)" : "Fully Charged") : String(Math.round( (battery.timeToEmpty/3600) - 0.5)) + " h " + String(Math.round(battery.timeToEmpty / 60)-60*Math.round(battery.timeToEmpty / 3600 - 0.5)) + " m Remaining (" + String(Math.round(battery.changeRate * 10) / 10) + " W)"
             labelElement.color: v.textSecondary
         }
 

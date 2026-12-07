@@ -24,6 +24,11 @@ PanelWindow {
     property string specialWorkspaceName: ""
     property bool refreshingToplevels: false
 
+    //  The lower-left hot corner is disarmed while the overlay is open and for
+    //  a moment after it closes, so the surface appearing under a stationary
+    //  pointer cannot immediately reopen it.
+    property bool hotCornerArmed: true
+
     anchors {
         top: true
         bottom: true
@@ -210,6 +215,20 @@ PanelWindow {
         property: "progress"
         duration: 250
         easing.type: Easing.OutCubic
+    }
+
+    onIsActiveChanged: {
+        if (isActive) {
+            hotCornerArmed = false;
+        } else {
+            hotCornerArmTimer.restart();
+        }
+    }
+
+    Timer {
+        id: hotCornerArmTimer
+        interval: 350
+        onTriggered: root.hotCornerArmed = true
     }
 
     Item {
@@ -409,6 +428,58 @@ PanelWindow {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    //  Bottom-left hot corner. The surface spans the screen and is masked to
+    //  an 8x8 patch in the true bottom-left corner. A plain bottom-anchored
+    //  window would sit above the dock's exclusive zone instead of on the
+    //  screen edge, and the mask lets every other pixel pass input through.
+    //  The window is hidden while the overlay is up so it never steals clicks
+    //  from thumbnails in that corner.
+    PanelWindow {
+        id: hotCorner
+
+        anchors {
+            top: true
+            bottom: true
+            left: true
+            right: true
+        }
+
+        readonly property int cornerSize: 8
+
+        color: "transparent"
+        visible: !root.isActive
+
+        mask: Region {
+            x: 0
+            y: hotCorner.height - hotCorner.cornerSize
+            width: hotCorner.cornerSize
+            height: hotCorner.cornerSize
+        }
+
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        WlrLayershell.namespace: "qs:expose-hotcorner"
+
+        MouseArea {
+            anchors.left: parent.left
+            anchors.bottom: parent.bottom
+            width: hotCorner.cornerSize
+            height: hotCorner.cornerSize
+            hoverEnabled: true
+            acceptedButtons: Qt.LeftButton
+
+            onEntered: {
+                if (root.hotCornerArmed)
+                    root.setProgress(1, 400);
+            }
+            onClicked: {
+                if (root.hotCornerArmed)
+                    root.setProgress(1, 400);
             }
         }
     }

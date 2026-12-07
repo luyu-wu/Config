@@ -7,6 +7,7 @@ import qs.popups.battery
 
 Item {
     Variables { id: v }
+    IconTheme { id: icons }
     id: root
 
     Layout.fillHeight: true
@@ -48,7 +49,7 @@ Item {
         id: batteryIcon
         anchors.centerIn: parent
         implicitSize: 32
-        source: "image://icon/" + root.iconName
+        source: icons.path(root.iconName, v.barIconVariant)
     }
     BatteryPopup {
         id: batteryPopup

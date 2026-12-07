@@ -6,6 +6,7 @@ import "../.."
 
 Rectangle {
     id: item
+    IconTheme { id: icons }
 
     required property var entry
     property bool selected: false
@@ -29,10 +30,7 @@ Rectangle {
         spacing: 10
 
         Image {
-            source: {
-                var path = Quickshell.iconPath(item.entry.icon, true);
-                return path || Quickshell.iconPath("application-x-executable");
-            }
+            source: Quickshell.iconPath(item.entry.icon, true) || icons.path("application-x-executable")
             sourceSize.width: 28
             sourceSize.height: 28
             Layout.preferredWidth: 28

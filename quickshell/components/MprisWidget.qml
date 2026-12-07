@@ -57,7 +57,7 @@ Item {
         text: root.player ? root.playerIcon + "    " + root.trackTitle : ""
         font.family: "SF Pro"
         font.pixelSize: 19
-        color: root.player?.playbackState === MprisPlaybackState.Playing ? v.textColor : v.textSecondary
+        color: root.player?.playbackState === MprisPlaybackState.Playing ? v.barTextColor : v.barTextSecondary
         font.weight: 400
         elide: Text.ElideRight
         renderType: Text.NativeRendering

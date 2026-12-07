@@ -8,6 +8,7 @@ import ".."
 // Osd.qml owns the visibility timing and decides what is shown.
 Item {
     Variables { id: v }
+    IconTheme { id: icons }
     id: root
 
     readonly property real progress: Math.max(0, Math.min(1, value))
@@ -87,7 +88,7 @@ Item {
         x: 18
         anchors.verticalCenter: parent.verticalCenter
         implicitSize: 36
-        source: "image://icon/" + root.iconName
+        source: icons.path(root.iconName)
     }
 
 

@@ -13,6 +13,7 @@ import "../.."
 
 PopupWindow {
     Variables { id: v }
+    IconTheme { id: icons }
     id: root
 
     implicitWidth: 360
@@ -155,7 +156,7 @@ PopupWindow {
                         x: 6
                         y: 3
                         implicitSize: 20
-                        source: "image://icon/multimedia-volume-control-symbolic"
+                        source: icons.path("multimedia-volume-control-symbolic","light")
                         opacity: 0.3
 
                         visible: true

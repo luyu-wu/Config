@@ -73,7 +73,7 @@ Item {
         font.family: "SF Pro"
         font.pixelSize: 19
         font.weight: 400
-        color: v.textSecondary
+        color: v.barTextColor
         renderType: Text.NativeRendering
     }
 

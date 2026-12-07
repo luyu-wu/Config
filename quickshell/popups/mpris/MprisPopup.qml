@@ -10,6 +10,7 @@ import "../.."
 
 PanelWindow {
     id: root
+    IconTheme { id: icons }
     Variables { id: v }
 
     //  Window ─
@@ -28,7 +29,7 @@ PanelWindow {
 
     //  Player state ─
     property var player: null
-    readonly property string albumPlaceholder: "image://theme/media-album-cover"
+    readonly property string albumPlaceholder: icons.path("media-album-cover")
     readonly property string artUrl: player?.trackArtUrl ?? ""
     readonly property string title: player?.trackTitle ?? "没有歌在播放"
     readonly property string artist: player?.trackArtist ?? ""
@@ -276,17 +277,17 @@ PanelWindow {
                 Layout.alignment: Qt.AlignHCenter
                 spacing: 4
                 ControlButton {
-                    icon: "⏮"
+                    icon: "previous"
                     size: 64
                     onActivated: root.player?.previous()
                 }
                 ControlButton {
-                    icon: root.playing ? "⏸" : "▶️"
+                    icon: root.playing ? "pause" : "play"
                     size: 64
                     onActivated: root.playing ? root.player?.pause() : root.player?.play()
                 }
                 ControlButton {
-                    icon: "⏭"
+                    icon: "next"
                     size: 64
                     onActivated: root.player?.next()
                 }

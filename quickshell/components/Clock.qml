@@ -27,7 +27,7 @@ Item {
         text: Qt.formatDateTime(sysClock.date, "ddd MMM d   hh:mm AP")
         font.family: "SF Pro"
         font.pixelSize: 20
-        color: v.textColor
+        color: v.barTextColor
         renderType: Text.NativeRendering
     }
 }

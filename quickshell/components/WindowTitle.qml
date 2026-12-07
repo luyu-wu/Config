@@ -29,7 +29,7 @@ Item {
         font.capitalization: Font.Capitalize
         font.weight: 600
         renderType: Text.NativeRendering
-        color: v.textColor
+        color: v.barTextColor
     }
 
     MouseArea {

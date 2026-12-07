@@ -9,6 +9,7 @@ import "share/spotlight"
 
 Scope {
     id: root
+    IconTheme { id: icons }
 
     property bool open: false
     property bool showCard: false
@@ -217,7 +218,7 @@ Scope {
                             spacing: 10
 
                             IconImage {
-                                source: "image://icon/file-search-symbolic"
+                                source: icons.path("file-search-symbolic")
                                 opacity: 0.5
                                 implicitSize: 30
                                 Layout.alignment: Qt.AlignVCenter

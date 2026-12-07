@@ -13,6 +13,7 @@ import "../.."
 
 PopupWindow {
     Variables { id: v }
+    IconTheme { id: icons }
     id: root
 
     implicitWidth: 340
@@ -181,7 +182,7 @@ PopupWindow {
                 visible: device.paired
 
                 label: device.name || device.deviceName || device.address
-                iconName: device.icon || (device.connected ? "network-bluetooth-symbolic" : "bluetooth-symbolic")
+                iconSource: Quickshell.iconPath(device.icon, true) || icons.path(device.connected ? "network-bluetooth-symbolic" : "bluetooth-symbolic")
                 selected: device.connected
 
                 onTriggered: {
@@ -222,7 +223,7 @@ PopupWindow {
                 visible: !device.paired && (device.deviceName && device.deviceName.length > 0)
 
                 label: device.name || device.deviceName
-                iconName: device.icon || "bluetooth-symbolic"
+                iconSource: Quickshell.iconPath(device.icon, true) || icons.path("bluetooth-symbolic")
                 selected: false
 
                 onTriggered: {
