@@ -18,9 +18,10 @@ Item {
 
     property var clientInfo: {}
 
+    // The monitor the overlay is currently on, latched when the reveal starts.
     // Hyprland reports window geometry in the global multi-monitor layout,
-    // while this window's coordinates are local to the screen it occupies.
-    readonly property var monitor: root.screen ? Hyprland.monitorFor(root.screen) : null
+    // while this window's coordinates are local to that monitor.
+    readonly property var monitor: root.revealMonitor
     readonly property bool onCurrentMonitor: !!monitor && !!hWin && !!hWin.monitor
         && hWin.monitor.name === monitor.name
 
@@ -72,8 +73,10 @@ Item {
     height: mix(hasWorkspaceRect ? wsH : thumbH, thumbH, p)
     opacity: mix(hasWorkspaceRect ? 1 : 0, 1, p)
     z: {
-        if (hasWorkspaceRect && floating)
-            return 1001;
+        if (hasWorkspaceRect && floating) {
+            const index = clientInfo ? root.zOrder.indexOf(clientInfo.address) : -1;
+            return targetZ >= 1000 ? 1e9 : 1001 + Math.max(index, 0);
+        }
         if (targetZ >= 1000)
             return targetZ;
         return hasWorkspaceRect ? 2 : 0;
@@ -82,7 +85,7 @@ Item {
     RectangularShadow {
         anchors.fill: card
         radius: 12
-        color: Qt.rgba(0, 0, 0, 0.6)
+        color: Qt.rgba(0, 0, 0, 0.2)
         blur: 16
         spread: 0
         visible: thumbContainer.thumbReady
@@ -109,8 +112,6 @@ Item {
         if (!parentItem || !monitor) {
             return null;
         }
-        // `at` is in Hyprland's global layout; shift it into this window's
-        // space, whose origin is the monitor's top-left corner.
         var screenCX = clientInfo.at[0] - monitor.x + (clientInfo.size[0] || 0) / 2;
         var screenCY = clientInfo.at[1] - monitor.y + (clientInfo.size[1] || 0) / 2;
         return parentItem.mapFromItem(null, screenCX, screenCY);
@@ -119,8 +120,6 @@ Item {
     function activateWindow() {
         if (!hWin)
             return;
-        // A window on another monitor has no meaningful position in this
-        // overlay, so skip the closing animation and just move focus there.
         if (onCurrentMonitor)
             root.toggleExpose();
         else
@@ -134,9 +133,7 @@ Item {
         ClippingRectangle{
             anchors.fill: parent
             color: "transparent"
-            radius: 12
-            border.width: 1
-            border.color: "#606060"
+            radius: thumbContainer.hasWorkspaceRect ? 24 - thumbContainer.p * 14 : 10
             visible: root.isActive && thumbContainer.wHandle
 
             MouseArea {

@@ -18,11 +18,28 @@ PanelWindow {
     // desktop, 1 = fully expanded
     property real progress: 0
 
+    //  The direction the overlay is heading in. `progress` lags while an
+    //  animation runs (and does not move at all until the first frame), so
+    //  deriving a toggle from it makes rapid presses re-target the same
+    //  direction instead of flipping. Keep the intent separately.
+    property bool targetOpen: false
+
     readonly property bool isActive: progress > 0 || gestureActive
 
     property bool specialActive: false
     property string specialWorkspaceName: ""
+
+    //  The monitor Hyprland will place the overlay on. Layer surfaces without
+    //  an explicit output are assigned to the focused monitor when created, so
+    //  latch it before the surface appears: the Qt window briefly reports the
+    //  primary screen until the compositor assigns the real output.
+    property var revealMonitor: null
+
     property bool refreshingToplevels: false
+
+    //  Bottom -> top window addresses; the `clients` array order is Hyprland's
+    //  stacking order. Snapshotted once per reveal.
+    property var zOrder: []
 
     //  The lower-left hot corner is disarmed while the overlay is open and for
     //  a moment after it closes, so the surface appearing under a stationary
@@ -55,15 +72,15 @@ PanelWindow {
         }
 
         function open() {
-            if (root.isActive)
+            if (root.targetOpen)
                 return;
-            root.toggleExpose();
+            root.setProgress(1, 400);
         }
 
         function close() {
-            if (!root.isActive)
+            if (!root.targetOpen)
                 return;
-            root.toggleExpose();
+            root.setProgress(0, 400);
         }
 
         // Scrub the overlay from the command line, 0..100. Used to evaluate
@@ -96,6 +113,16 @@ PanelWindow {
             default:
                 return;
             }
+        }
+    }
+
+    Process {
+        id: zOrderProc
+        running: false
+        command: ["hyprctl", "clients", "-j"]
+        stdout: StdioCollector {
+            waitForEnd: true
+            onStreamFinished: root.zOrder = JSON.parse(this.text || "[]").map(c => c.address)
         }
     }
 
@@ -146,9 +173,9 @@ PanelWindow {
         if (!root.gestureActive) {
             // Wake the surface before the first sample lands, so the layer
             // exists while the finger is still moving.
-            root.gestureActive = true;
             root.gestureBase = root.progress;
             root.beginReveal();
+            root.gestureActive = true;
             if (root.progress <= 0)
                 root.progress = 0.0001;
         }
@@ -185,6 +212,7 @@ PanelWindow {
 
     function setProgress(value, duration) {
         var v = Math.max(0, Math.min(1, value));
+        root.targetOpen = v >= 0.5;
         if (v > 0 && root.progress <= 0)
             root.beginReveal();
         if (duration > 0) {
@@ -199,12 +227,16 @@ PanelWindow {
     }
 
     function toggleExpose() {
-        root.setProgress(root.progress > 0 ? 0 : 1, 400);
+        root.setProgress(root.targetOpen ? 0 : 1, 400);
     }
 
     function beginReveal() {
+        root.revealMonitor = Hyprland.focusedMonitor;
         exposeArea.currentIndex = -1;
         root.requestToplevelsRefresh();
+        //  The overview is a snapshot: z-order cannot change while this layer
+        //  holds input, so one query per reveal is enough.
+        zOrderProc.running = true;
     }
 
     function endReveal() {

@@ -111,6 +111,7 @@ Scope {
 
                     // Inner highlight
                     Rectangle {
+                        visible: false
                         anchors.fill: parent
                         anchors.margins: 1
                         radius: card.radius - 1

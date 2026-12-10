@@ -29,7 +29,7 @@ hl.layer_rule({
 hl.layer_rule({
 	name = "QS Bar",
 	match = { namespace = "qs:bar"},
-	blur    = false,
+	blur    = true,
 	order   = 2,
 	blur_popups  = true,
 })
@@ -128,6 +128,7 @@ hl.window_rule({
     --["hyprbars:bar_color"]   = "rgb(333333)",
     --["hyprbars:title_color"] = "rgb(E0E0E0)",
     border_color             = "rgb(707070) rgb(505050)",
+    --border_size 			 = 1,
     move                     = "(cursor_x-window_w*0.5) (cursor_y-window_h*0.2)",
 })
 

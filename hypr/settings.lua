@@ -1,6 +1,6 @@
 _G.darkMode = false
 local darkMode = _G.darkMode
-activeBor = "rgb(708080)"
+activeBor = "rgb(f0f0f0)"
 inactiveBor =  "rgb(90a0a0)"
 blurPasses = 2
 if darkMode then
@@ -13,7 +13,7 @@ hl.config({
         gaps_in          = 12,
         gaps_out         = 16,
         gaps_workspaces  = 0,
-        border_size      = 1,
+        border_size      = 0,
         col              = {
             active_border   = activeBor,
             inactive_border = inactiveBor,
